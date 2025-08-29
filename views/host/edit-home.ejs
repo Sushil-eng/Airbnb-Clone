@@ -1,0 +1,71 @@
+<%- include('../partials/head') %>
+
+<body>
+  <%- include('../partials/nav') %>
+  <header class="bg-pink-500 py-6 mb-8">
+    <h1 class="text-3xl font-bold text-white text-center"><%= editing ? "Update Home" : "Add Home" %>  Here</h1>
+  </header>
+  <main class="flex justify-center">
+    <form action="/host/<%= editing ? "edit-home" : "addhome"%>" method="POST" class="bg-white shadow-md rounded px-8 pt-6 pb-8 w-full max-w-md" enctype="multipart/form-data">
+      <input type="hidden" name="id" value="<%= editing ? home._id : ''%>">
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2" for="name">
+          Home Name
+        </label>
+        <input class="appearance-none border rounded w-full py-2 pt-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" 
+               type="text" value="<%= editing ? home.houseName : ''%>" name="houseName" id="name" placeholder="Enter Home Name" required />
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2" for="name">
+          Rate Per Night
+        </label>
+        <input class="appearance-none border rounded w-full py-2 pt-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" 
+               type="text"  value="<%= editing ? home.price : ''%>" name="price" id="name" placeholder=" Enter Rate" required />
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2" for="name">
+          Location
+        </label>
+        <input class="appearance-none border rounded w-full py-2 pt-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" 
+               type="text"  value="<%= editing ? home.location : ''%>" name="location" id="name" placeholder="Enter Location" required />
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2" for="name">
+          Rating 
+        </label>
+        <input class="appearance-none border rounded w-full py-2 pt-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" 
+               type="text"  value="<%= editing ? home.rating : ''%>" name="rating" id="name" placeholder="Enter Rating" required />
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2" for="name">
+          Description 
+        </label>
+        <textarea class="appearance-none border rounded w-full py-2 pt-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" 
+        type="text"   name="Description"><%= editing ? home.description : ''%></textarea>
+      </div>
+
+        <div class="mb-6">
+          <label class="block text-gray-700 text-sm font-bold mb-2" for="photo">
+            Upload Photo
+          </label>
+          <input
+            class="block w-full text-sm text-gray-700 border border-gray-300 rounded cursor-pointer bg-gray-50 focus:outline-none focus:border-blue-500"
+            type="file"
+            name="photo"
+            id="photo"
+            accept="image/jpg, image/jpeg, image/png"
+            <%= editing ? "" : "required" %>
+          />
+        </div>
+
+
+
+      <input type="submit" value="<%= editing ? "Update Home" : "Add Home" %>" class="bg-blue-600 hover:bg-blue-700 text-black font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full" />
+    </form>
+</body>
+
+</html>
